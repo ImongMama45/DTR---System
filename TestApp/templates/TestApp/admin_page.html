@@ -1,0 +1,51 @@
+{% extends 'TestApp/base.html' %}
+
+{% block title %}Admin Panel - DTR System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-shield-lock"></i> Admin Panel</h3>
+                    <a href="{% url 'admin_create_user' %}" class="btn btn-success">
+                        <i class="bi bi-person-plus"></i> Create New User
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in users %}
+                            <tr>
+                                <td class="fw-bold">{{ u.student_id }}</td>
+                                <td>{{ u.get_full_name }}</td>
+                                <td>{{ u.email }}</td>
+                                <td>
+                                    <a href="{% url 'admin_user_detail' u.id %}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-eye"></i> View DTR
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">No users found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

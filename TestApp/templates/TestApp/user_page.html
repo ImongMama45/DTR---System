@@ -1,0 +1,118 @@
+{% extends 'TestApp/base.html' %}
+
+{% block title %}My DTR - {{ month_name }} {{ year }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-calendar3"></i> Daily Time Record - {{ month_name }} {{ year }}</h3>
+                    <button onclick="window.print()" class="btn btn-primary">
+                        <i class="bi bi-printer"></i> Print DTR
+                    </button>
+                </div>
+                <p class="text-muted">{{ user.get_full_name }} ({{ user.student_id }})</p>
+            </div>
+        </div>
+
+        <!-- First Half (1-15) -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar2-week"></i> First Half (Days 1-15)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered mb-0 dtr-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-center">Day</th>
+                                <th colspan="2" class="text-center">AM</th>
+                                <th colspan="2" class="text-center">PM</th>
+                                <th rowspan="2" class="text-center">Total Hours</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for day, attendance in first_half.items %}
+                            <tr>
+                                <td class="text-center fw-bold">{{ day }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_in|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_out|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_in|time:"H:i"|default:"--:--"}}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_out|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center fw-bold">{{ attendance.total_hours|default:"0.00" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Half (16-31) -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar2-week"></i> Second Half (Days 16-31)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered mb-0 dtr-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-center">Day</th>
+                                <th colspan="2" class="text-center">AM</th>
+                                <th colspan="2" class="text-center">PM</th>
+                                <th rowspan="2" class="text-center">Total Hours</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for day, attendance in second_half.items %}
+                            <tr>
+                                <td class="text-center fw-bold">{{ day }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_in|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_out|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_in|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_out|time:"H:i"|default:"--:--" }}</td>
+                                <td class="text-center fw-bold">{{ attendance.total_hours|default:"0.00" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total -->
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-end mb-0">
+                    <strong>Total Hours for {{ month_name }}:</strong> 
+                    <span class="text-primary">{{ total_hours }} hours</span>
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    body { background: white !important; }
+    .navbar, .btn { display: none !important; }
+    .card { box-shadow: none !important; }
+}
+</style>
+{% endblock %}
+

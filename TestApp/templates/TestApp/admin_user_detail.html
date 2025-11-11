@@ -1,0 +1,136 @@
+{% extends 'TestApp/base.html' %}
+
+{% block title %}User DTR - {{ view_user.student_id }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card mb-4">
+            <div class="card-body">
+                <a href="{% url 'admin_page' %}" class="btn btn-secondary mb-3">
+                    <i class="bi bi-arrow-left"></i> Back to Admin Panel
+                </a>
+                <h3 class="fw-bold"><i class="bi bi-person"></i> {{ view_user.get_full_name }} ({{ view_user.student_id }})</h3>
+                <p class="text-muted">Monthly DTR - {{ month_name }} {{ year }}</p>
+            </div>
+        </div>
+
+        <!-- First Half -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">First Half (Days 1-15)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered mb-0 dtr-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-center">Day</th>
+                                <th colspan="2" class="text-center">AM</th>
+                                <th colspan="2" class="text-center">PM</th>
+                                <th rowspan="2" class="text-center">Total Hours</th>
+                                <th rowspan="2" class="text-center">Actions</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for day, attendance in first_half.items %}
+                            <tr>
+                                <td class="text-center fw-bold">{{ day }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_in|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_out|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_in|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_out|default:"--:--" }}</td>
+                                <td class="text-center fw-bold">{{ attendance.total_hours|default:"0.00" }}</td>
+                                <td class="text-center">
+                                    {% if attendance %}
+                                    <a href="{% url 'admin_edit_attendance' attendance.id %}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'admin_delete_attendance' attendance.id %}" 
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Delete this record?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                    {% else %}
+                                    <span class="text-muted">--</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Half -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Second Half (Days 16-31)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered mb-0 dtr-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-center">Day</th>
+                                <th colspan="2" class="text-center">AM</th>
+                                <th colspan="2" class="text-center">PM</th>
+                                <th rowspan="2" class="text-center">Total Hours</th>
+                                <th rowspan="2" class="text-center">Actions</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                                <th class="text-center">In</th>
+                                <th class="text-center">Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for day, attendance in second_half.items %}
+                            <tr>
+                                <td class="text-center fw-bold">{{ day }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_in|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.am_out|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_in|default:"--:--" }}</td>
+                                <td class="text-center time-cell">{{ attendance.pm_out|default:"--:--" }}</td>
+                                <td class="text-center fw-bold">{{ attendance.total_hours|default:"0.00" }}</td>
+                                <td class="text-center">
+                                    {% if attendance %}
+                                    <a href="{% url 'admin_edit_attendance' attendance.id %}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'admin_delete_attendance' attendance.id %}" 
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Delete this record?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                    {% else %}
+                                    <span class="text-muted">--</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-end mb-0">
+                    <strong>Total Hours:</strong> 
+                    <span class="text-primary">{{ total_hours }} hours</span>
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
